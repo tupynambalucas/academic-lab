@@ -18,6 +18,7 @@
     }
   },
   "scripts": {
+    "prepare": "lefthook install",
     "// Knowledge Base Context": "---------------------------------------------",
     "kb:typecheck": "turbo run typecheck --filter=\"@academic-lab/*\"",
     "kb:lint": "turbo run lint --filter=\"@academic-lab/*\"",
@@ -47,6 +48,7 @@
     "globals": "catalog:tooling-stack",
     "jiti": "catalog:tooling-stack",
     "kill-port": "catalog:",
+    "lefthook": "catalog:",
     "prettier": "catalog:tooling-stack",
     "rimraf": "catalog:",
     "tsx": "catalog:",
