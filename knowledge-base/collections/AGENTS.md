@@ -10,6 +10,13 @@
 
 This document serves as the sub-domain context router (Layer 3) for the collections/ workspace.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm typecheck
+pnpm build
+```
+
 ## Purpose
 
 This workspace (`@academic-lab/collections`) stores modular documentation and blog collections that can be dynamically imported into Docusaurus portal applications.

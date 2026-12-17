@@ -10,6 +10,13 @@
 
 This document serves as the sub-domain context router (Layer 3) for the apps/main/ workspace.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @academic-lab/app-main typecheck
+pnpm --filter @academic-lab/app-main build
+```
+
 ## Purpose
 
 This workspace (`@academic-lab/app-main`) hosts the main Docusaurus portal website for Academic Lab, consuming collections from knowledge-base/collections/ via `@academic-lab/preset`.
@@ -18,7 +25,7 @@ This workspace (`@academic-lab/app-main`) hosts the main Docusaurus portal websi
 
 - [docusaurus.config.ts](./docusaurus.config.ts): Site configuration wiring preset, theme, and collection plugins.
 - [src/pages/index.tsx](./src/pages/index.tsx): Landing home page template displaying project info and links.
-- [static/](./static/): Static assets including favicon and public images.
+- `static/`: Static assets including favicon and public images.
 - [package.json](./package.json): Service dependencies and execution scripts.
 
 ## Scoped Guardrails

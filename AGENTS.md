@@ -2,6 +2,13 @@
 
 This document serves as the root context router (Layer 1) for AI agents operating in the Academic Lab project.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @tupynambalucas/academic-lab typecheck
+pnpm --filter @tupynambalucas/academic-lab build
+```
+
 ## Agent Persona
 
 - **Role**: Senior Academic Research & Study Assistant.
