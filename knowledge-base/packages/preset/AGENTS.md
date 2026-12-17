@@ -10,6 +10,13 @@
 
 This document serves as the sub-domain context router (Layer 3) for the packages/preset/ workspace.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @academic-lab/preset typecheck
+pnpm --filter @academic-lab/preset build
+```
+
 ## Purpose
 
 This workspace (`@academic-lab/preset`) provides a custom Docusaurus preset that dynamically resolves documentation and blog collections, registers theme plugins, and orchestrates MDX remark transformers.

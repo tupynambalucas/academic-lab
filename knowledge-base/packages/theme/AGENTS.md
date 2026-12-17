@@ -10,6 +10,13 @@
 
 This document serves as the sub-domain context router (Layer 3) for the packages/theme/ workspace.
 
+## Verification Commands (Commands-First)
+
+```bash
+pnpm --filter @academic-lab/theme typecheck
+pnpm --filter @academic-lab/theme build
+```
+
 ## Purpose
 
 This workspace (`@academic-lab/theme`) implements a custom Docusaurus theme plugin and provides the centralized styling and Infima design tokens for Academic Lab.
