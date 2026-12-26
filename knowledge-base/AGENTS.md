@@ -1,44 +1,44 @@
 <context-hierarchy>
   <parent src="../AGENTS.md" type="global-rules" />
-  <system-instruction>
-    AGENT: You are operating in the knowledge-base bounded context. If you have not read "../AGENTS.md" in this session, stop now and read it using your file-reading tools before proceeding. Global constraints are mandatory.
-  </system-instruction>
 </context-hierarchy>
 
-# Knowledge Base Workspace Context
+# Knowledge Base Agent Context Router (`academic-lab/knowledge-base`)
 
-This document serves as the bounded context router (Layer 2) for the knowledge-base/ workspace.
+Layer-2 bounded context router for `knowledge-base/`, coordinating modular `pt-BR` documentation and blog collections, custom Docusaurus preset and theme packages, and the primary portal application.
 
 ## Verification Commands (Commands-First)
 
 ```bash
-pnpm typecheck
-pnpm build
+pnpm kb:typecheck
+pnpm kb:lint
+pnpm kb:build
 ```
 
-## Purpose
+## Architectural Boundaries & Ubiquitous Language
 
-The knowledge-base bounded context coordinates dynamic documentation and blog collections, custom Docusaurus extensions, and portal applications for Academic Lab.
+- **Content vs. Plumbing Separation**: Raw MDX educational content resides exclusively in [`collections/`](./collections/); portal apps under `apps/` handle compilation and presentation only.
+- **Dynamic Collection Resolution**: Portal apps declare collections by name (e.g., `docs-main`, `blog-main`), which `@academic-lab/preset` resolves dynamically from `collections/`.
+- **Diataxis & Bilingual Policy**: Academic content in `collections/` is authored in `pt-BR` across the four Diataxis quadrants; all `AGENTS.md`, `README.md`, and TypeScript code remain in `en-US`.
 
-## Directory Layout
+## Bounded Context Navigation
 
-- [collections/](./collections/AGENTS.md): Content source for modular documentation and blog collections.
-- [packages/](./packages/): Shared extensions and styling libraries.
-  - [preset/](./packages/preset/AGENTS.md): Custom preset dynamically resolving collections.
-  - [theme/](./packages/theme/AGENTS.md): Custom Docusaurus theme and Infima design tokens.
-- [apps/](./apps/): Docusaurus website applications.
-  - [main/](./apps/main/AGENTS.md): Primary Docusaurus documentation portal.
+| Layer | Structural Unit                  | Context Router                                             | Documentation                                              | Responsibility                                                        |
+| :---: | :------------------------------- | :--------------------------------------------------------- | :--------------------------------------------------------- | :-------------------------------------------------------------------- |
+| **2** | **Knowledge Base Root (`.`)**    | [`AGENTS.md`](./AGENTS.md)                                 | [`README.md`](./README.md)                                 | Bounded context coordination for Docusaurus collections and packages. |
+| **3** | **Collections (`collections/`)** | [`collections/AGENTS.md`](./collections/AGENTS.md)         | [`collections/README.md`](./collections/README.md)         | Modular `pt-BR` MDX documentation and blog collections.               |
+| **3** | **Preset (`packages/preset/`)**  | [`packages/preset/AGENTS.md`](./packages/preset/AGENTS.md) | [`packages/preset/README.md`](./packages/preset/README.md) | Custom Docusaurus preset resolving collections and remark plugins.    |
+| **3** | **Theme (`packages/theme/`)**    | [`packages/theme/AGENTS.md`](./packages/theme/AGENTS.md)   | [`packages/theme/README.md`](./packages/theme/README.md)   | Custom Docusaurus theme plugin and Infima/Tailwind design tokens.     |
+| **3** | **Main App (`apps/main/`)**      | [`apps/main/AGENTS.md`](./apps/main/AGENTS.md)             | [`apps/main/README.md`](./apps/main/README.md)             | Primary Docusaurus portal application (`@academic-lab/app-main`).     |
 
-## Scoped Guardrails
+## Operational & Security Guardrails
 
-- MUST write all documentation content inside collections/ in Portuguese (pt-BR).
-- MUST keep all AGENTS.md and README.md files in English (en-US).
-- MUST maintain zero placeholders and zero emojis across all documents.
-- MUST use relative links for all internal file references.
+- **Strict MDX Compliance**: Validate all MDX changes with `pnpm kb:build` to catch broken internal links and MDX v3 parser errors.
+- **Zero-Emoji & Relative Links**: Maintain zero emojis, zero placeholders, and verified relative paths across all documentation and code.
+
+## Architectural Plans & Dual-Storage Matrix
+
+- Execution and study plans in `pt-BR` reside under `../.agents/plans/{pending,backlog,completed,superseded}/<slug>/` and are mirrored in `<appDataDir>/brain/<conversation-id>/<slug>/`.
 
 ## Required Skills
 
-When authoring documentation or modifying Docusaurus configurations in this bounded context, agents MUST activate the appropriate skill by name:
-
-- **docusaurus-expert**: For Docusaurus site configuration, plugins, themes, and MDX structure.
-- **markdown-expert**: For markdown documentation, README files, and agent context files.
+- `docusaurus-architect`, `docusaurus-mdx-architect`, `docusaurus-auditor`, `router-architect`, `readme-architect`.

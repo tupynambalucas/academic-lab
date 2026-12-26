@@ -1,35 +1,39 @@
 <context-hierarchy>
   <parent src="../../../AGENTS.md" type="global-rules" />
   <parent src="../../AGENTS.md" type="bounded-context-rules" />
-  <system-instruction>
-    AGENT: You are operating in the packages/theme sub-domain. If you have not read "../../../AGENTS.md" and "../../AGENTS.md" in this session, stop now and read both files using your file-reading tools before proceeding.
-  </system-instruction>
 </context-hierarchy>
 
-# Theme Package Context
+# Theme Package Agent Context Router (`@academic-lab/theme`)
 
-This document serves as the sub-domain context router (Layer 3) for the packages/theme/ workspace.
+Layer-3 context router for `@academic-lab/theme`, implementing the custom Docusaurus theme plugin, centralized Infima design tokens, and Tailwind utilities for Academic Lab.
 
 ## Verification Commands (Commands-First)
 
 ```bash
 pnpm --filter @academic-lab/theme typecheck
+pnpm --filter @academic-lab/theme lint
 pnpm --filter @academic-lab/theme build
 ```
 
-## Purpose
+## Architectural Boundaries & Ubiquitous Language
 
-This workspace (`@academic-lab/theme`) implements a custom Docusaurus theme plugin and provides the centralized styling and Infima design tokens for Academic Lab.
+- **Thin Orchestrator Pattern**: Unmodified UI components resolve directly from `@docusaurus/theme-classic`; shadow components in [`src/theme/`](./src/theme/) only when customization is explicitly required.
+- **Self-Contained Styling**: Infima CSS tokens and Tailwind v4 utilities are consolidated in [`src/css/custom.css`](./src/css/custom.css) with zero external asset dependencies.
 
-## Directory Layout
+## Navigation Table
 
-- [src/index.ts](./src/index.ts): Theme plugin entrypoint validating options and exposing theme components.
-- [src/css/custom.css](./src/css/custom.css): Centralized Infima CSS token mappings and Tailwind utilities.
-- [src/theme/](./src/theme/): Component shadowing overrides for classic Docusaurus components.
+| Structural Unit             | Path                                         | Responsibility                                                     |
+| :-------------------------- | :------------------------------------------- | :----------------------------------------------------------------- |
+| **Package Documentation**   | [`README.md`](./README.md)                   | Thin Orchestrator architecture and preset auto-injection overview. |
+| **Theme Plugin Entrypoint** | [`src/index.ts`](./src/index.ts)             | Validates theme options and exposes shadowed components.           |
+| **Design Tokens & Styles**  | [`src/css/custom.css`](./src/css/custom.css) | Centralized Infima CSS variables and Tailwind utilities.           |
+| **Component Shadowing**     | [`src/theme/`](./src/theme/)                 | Targeted overrides for classic Docusaurus UI components.           |
 
-## Scoped Guardrails
+## Operational & Security Guardrails
 
-- MUST maintain self-contained CSS tokens without external asset dependencies.
-- MUST use the Thin Orchestrator pattern: only shadow components when customization is required.
-- MUST validate theme configurations chaining with upstream classic theme validators.
-- MUST keep all links relative without backtick wrapping.
+- **Upstream Validator Chaining**: Always chain theme configuration validation with upstream `@docusaurus/theme-classic` validators.
+- **Zero External Asset Coupling**: Never introduce broken relative asset URLs or external CDN dependencies inside `src/css/custom.css`.
+
+## Required Skills
+
+- `docusaurus-architect`, `docusaurus-auditor`, `router-architect`, `readme-architect`.
